@@ -1,4 +1,4 @@
-name: build-f1oob-poc-ipa
+﻿name: build-f1oob-poc-ipa
 
 on:
   workflow_dispatch:
@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   build:
-    runs-on: macos-latest
+    runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
       - name: Show toolchain
@@ -25,3 +25,4 @@ jobs:
           name: f1oob-poc-unsigned-ipa
           path: F1OOB-PoC-unsigned.ipa
           if-no-files-found: error
+
