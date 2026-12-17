@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+﻿#!/usr/bin/env bash
 # Build F1OOB-PoC (murk-sus) without Theos, for iOS 27 / arm64e (A17 Pro).
 set -euxo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
@@ -11,13 +11,13 @@ echo "SDK=$SDK"
 rm -rf Payload build F1OOB-PoC-unsigned.ipa
 mkdir -p Payload/F1OOBPoC.app
 
-if ! "$CLANG" -arch arm64e -miphoneos-version-min=26.0 -isysroot "$SDK" \
+if ! "$CLANG" -arch arm64e -miphoneos-version-min=14.0 -isysroot "$SDK" \
     -fobjc-arc -fblocks -O2 -w \
     -framework UIKit -framework Foundation -framework IOKit -framework IOSurface \
     -framework Metal -framework CoreFoundation -framework CoreGraphics -framework QuartzCore \
     main.m -o Payload/F1OOBPoC.app/F1OOBPoC; then
   echo "arm64e build failed; retrying with arm64"
-  "$CLANG" -arch arm64 -miphoneos-version-min=26.0 -isysroot "$SDK" \
+  "$CLANG" -arch arm64 -miphoneos-version-min=14.0 -isysroot "$SDK" \
     -fobjc-arc -fblocks -O2 -w \
     -framework UIKit -framework Foundation -framework IOKit -framework IOSurface \
     -framework Metal -framework CoreFoundation -framework CoreGraphics -framework QuartzCore \
